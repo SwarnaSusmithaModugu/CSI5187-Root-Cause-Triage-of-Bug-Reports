@@ -1,0 +1,144 @@
+{
+  "run_id": "setfit_canonical_normal_004",
+  "status": "completed",
+  "created_utc": "2026-11-26T04:05:57.968114+00:00",
+  "gold_path": "data/processed/gold_v1.csv",
+  "gold_sha256": "5ae3365e515e22ceb986859cb84c65a2b1d376872bd11a804033eeebf505da8e",
+  "folds_file": "results/rq3/configs/canonical_rq3_folds.csv",
+  "folds_sha256": "8b73d39e6d9125366db2a59656207d82e42fb32dd95641a7cba7ece5c62ff95c",
+  "n_reports": 369,
+  "n_projects": 61,
+  "fold_sizes": {
+    "1": 85,
+    "2": 69,
+    "3": 67,
+    "4": 68,
+    "5": 80
+  },
+  "model_id": "sentence-transformers/paraphrase-mpnet-base-v2",
+  "model_revision": "UNPINNED; NOT FULLY REPRODUCIBLE",
+  "seed": 42,
+  "training": {
+    "trainer": "setfit.Trainer",
+    "num_epochs": 1,
+    "num_iterations": 20,
+    "batch_size": 4,
+    "samples_per_label": 2,
+    "sampling_note": "num_iterations explicitly set; do not claim oversampling strategy"
+  },
+  "labels": [
+    "concurrency",
+    "memory",
+    "semantic"
+  ],
+  "text_columns": [
+    "title",
+    "description_clean",
+    "comments_model"
+  ],
+  "setting": "normal",
+  "masking": null,
+  "normal_text_sha256": "6ffcfda614f76528c7d243426324ee89b68a99785944c93e8e5e631dd89491a3",
+  "masked_text_sha256": null,
+  "python": "3.13.16",
+  "versions": {
+    "setfit": "1.2.0",
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.22.1",
+    "datasets": "5.2.0",
+    "torch": "2.14.1+cu130",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1"
+  },
+  "git": {
+    "commit": null,
+    "dirty": null
+  },
+  "script_sha256": "e7e124df0710beaf1da939f1907608adc8d204e151d1f8713afd9786c4dddffe",
+  "fold_runs": [
+    {
+      "setting": "normal",
+      "fold_id": 1,
+      "train_n": 284,
+      "test_n": 85,
+      "train_seconds": 1034.749,
+      "predictions_file": "rq3_setfit_normal_fold1.csv"
+    },
+    {
+      "setting": "normal",
+      "fold_id": 2,
+      "train_n": 300,
+      "test_n": 69,
+      "train_seconds": 1168.128,
+      "predictions_file": "rq3_setfit_normal_fold2.csv"
+    },
+    {
+      "setting": "normal",
+      "fold_id": 3,
+      "train_n": 302,
+      "test_n": 67,
+      "train_seconds": 1191.512,
+      "predictions_file": "rq3_setfit_normal_fold3.csv"
+    },
+    {
+      "setting": "normal",
+      "fold_id": 4,
+      "train_n": 301,
+      "test_n": 68,
+      "train_seconds": 1188.889,
+      "predictions_file": "rq3_setfit_normal_fold4.csv"
+    },
+    {
+      "setting": "normal",
+      "fold_id": 5,
+      "train_n": 289,
+      "test_n": 80,
+      "train_seconds": 1094.403,
+      "predictions_file": "rq3_setfit_normal_fold5.csv"
+    }
+  ],
+  "metrics": {
+    "normal": {
+      "macro_f1": 0.7970071969614443,
+      "accuracy": 0.7967479674796748,
+      "classification_report": {
+        "concurrency": {
+          "precision": 0.7795275590551181,
+          "recall": 0.8114754098360656,
+          "f1-score": 0.7951807228915663,
+          "support": 122.0
+        },
+        "memory": {
+          "precision": 0.8275862068965517,
+          "recall": 0.7933884297520661,
+          "f1-score": 0.810126582278481,
+          "support": 121.0
+        },
+        "semantic": {
+          "precision": 0.7857142857142857,
+          "recall": 0.7857142857142857,
+          "f1-score": 0.7857142857142857,
+          "support": 126.0
+        },
+        "accuracy": 0.7967479674796748,
+        "macro avg": {
+          "precision": 0.7976093505553185,
+          "recall": 0.7968593751008058,
+          "f1-score": 0.7970071969614443,
+          "support": 369.0
+        },
+        "weighted avg": {
+          "precision": 0.7973991686699381,
+          "recall": 0.7967479674796748,
+          "f1-score": 0.7968492266896133,
+          "support": 369.0
+        }
+      },
+      "n_reports": 369,
+      "n_projects": 61,
+      "prediction_file": "rq3_setfit_normal.csv",
+      "predictions_sha256": "bbf05ce99b62e16f21e18a562de46bcb4770a025eea4a878071dfee77328194a"
+    }
+  }
+}
