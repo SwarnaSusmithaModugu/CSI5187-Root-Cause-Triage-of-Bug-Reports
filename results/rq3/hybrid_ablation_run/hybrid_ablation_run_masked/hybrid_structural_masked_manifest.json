@@ -1,0 +1,32 @@
+{
+  "C_grid": [
+    0.25,
+    0.5,
+    1,
+    2
+  ],
+  "caveat": "does not automatically establish equivalence to archived 0.770 run; compare full code and original splits",
+  "dataset_sha256": "5ae3365e515e22ceb986859cb84c65a2b1d376872bd11a804033eeebf505da8e",
+  "folds_sha256": "d05af0a1415ddd83bb583fbeaf7956f91f07fb04c99114f987ffd6594acf2419",
+  "inner_folds": 4,
+  "masked": true,
+  "metrics": [
+    {
+      "macro_f1": 0.700328948741983,
+      "n": 369,
+      "variant": "reduced"
+    },
+    {
+      "macro_f1": 0.7032713713211639,
+      "n": 369,
+      "variant": "corrected"
+    }
+  ],
+  "outer_folds": 5,
+  "reused_repo_functions": [
+    "src.rq3_hybrid.assemble",
+    "src.rq3_hybrid.make_pipe"
+  ],
+  "seed": 42,
+  "variants": "numeric structural columns forced zero vs real (all else equal)"
+}
