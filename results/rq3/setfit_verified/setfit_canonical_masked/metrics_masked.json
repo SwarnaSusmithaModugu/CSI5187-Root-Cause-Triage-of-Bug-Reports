@@ -1,0 +1,41 @@
+{
+  "macro_f1": 0.7916071025877472,
+  "accuracy": 0.7913279132791328,
+  "classification_report": {
+    "concurrency": {
+      "precision": 0.7238805970149254,
+      "recall": 0.7950819672131147,
+      "f1-score": 0.7578125,
+      "support": 122.0
+    },
+    "memory": {
+      "precision": 0.8214285714285714,
+      "recall": 0.7603305785123967,
+      "f1-score": 0.7896995708154506,
+      "support": 121.0
+    },
+    "semantic": {
+      "precision": 0.8373983739837398,
+      "recall": 0.8174603174603174,
+      "f1-score": 0.8273092369477911,
+      "support": 126.0
+    },
+    "accuracy": 0.7913279132791328,
+    "macro avg": {
+      "precision": 0.7942358474757455,
+      "recall": 0.7909576210619429,
+      "f1-score": 0.7916071025877472,
+      "support": 369.0
+    },
+    "weighted avg": {
+      "precision": 0.7946300409231145,
+      "recall": 0.7913279132791328,
+      "f1-score": 0.7919992870571577,
+      "support": 369.0
+    }
+  },
+  "n_reports": 369,
+  "n_projects": 61,
+  "prediction_file": "rq3_setfit_masked.csv",
+  "predictions_sha256": "a45f2c573a6f6f118dfe7976c27ec1078fa6f3ee2e932665db37a34b05a49099"
+}
