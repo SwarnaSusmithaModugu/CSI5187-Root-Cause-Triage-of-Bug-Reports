@@ -1,0 +1,93 @@
+{
+  "run_id": "rq3_hybrid_fixed_structural_v2_delete",
+  "condition": "delete",
+  "smoke": false,
+  "folds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "seed": 42,
+  "git_head": "415e1bfc70d87cb21e7acbe1e68b3d25e3f9d864",
+  "versions": {
+    "python": "3.13.7",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1"
+  },
+  "sha256": {
+    "data/processed/gold_v1.csv": "5ae3365e515e22ceb986859cb84c65a2b1d376872bd11a804033eeebf505da8e",
+    "results/rq3/configs/canonical_rq3_folds.csv": "8b73d39e6d9125366db2a59656207d82e42fb32dd95641a7cba7ece5c62ff95c",
+    "data/raw/keywordSearch/constants.py": "04f36a0650a84d9b9114ee04b76447c132e1cab6c3876c271ec8c75eadc0705e",
+    "local_only/repair_inputs_hybrid_structural_fixed_v2.csv": "ed70f1bb456628da2396afe396d5636df36e6416d530bdab343b628dffd203d2",
+    "src/masking.py": "31d80171d2e173298d0a1dce838c215e96daf95df35fc517e756ab627ce3699f",
+    "src/repair_masking.py": "87c11d63b2428ce2009f5915c04187ca083a2f9df315c3f7e64db3eeeb89f801",
+    "src/clean.py": "1ac8bde2eb725e79c9adc01de9c77b233f9569a19bfa2b41e202e83075649742",
+    "src/rq3_hybrid_structural_corrected.py": "69adb88650eaea2a3a36dc0ed68aeca460904f4741dcc265c2480283306f6681",
+    "src/rq3_hybrid_deletion.py": "efc193e8eb987a40b4fdccc696efe7f0289f93bee2d30e523dd07bb90eeaf501",
+    "scripts/build_repair_inputs.py": "f7f6cf51e46e5a7ae3b561590f1d2719a40bb250d12cf7318e54239da4aa8a00"
+  },
+  "registered_rq4_count": 28,
+  "input_view": "Qwen full formatted source; fixed-point deletion after formatting",
+  "structural_view": "frozen has_code/has_stack flags held fixed; no raw code/stack content",
+  "text_derived_features": "description length; exception and exact-lexicon keyword presence/count in full source",
+  "numeric_features": [
+    "has_stack",
+    "has_code",
+    "loglen",
+    "n_comments",
+    "has_exc",
+    "kw_present",
+    "kw_count"
+  ],
+  "pipeline": "corrected word/char TF-IDF, scaled numeric features and LinearSVC",
+  "inner_cv": "4-fold StratifiedGroupKFold; fit within each outer training fold",
+  "C_grid": [
+    0.25,
+    0.5,
+    1,
+    2
+  ],
+  "best_params": {
+    "1": {
+      "clf__C": 0.5
+    },
+    "2": {
+      "clf__C": 2
+    },
+    "3": {
+      "clf__C": 0.5
+    },
+    "4": {
+      "clf__C": 0.25
+    },
+    "5": {
+      "clf__C": 0.25
+    }
+  },
+  "structural_counts_both_conditions": {
+    "normal": {
+      "has_code": 194,
+      "has_stack": 135,
+      "has_exc": 34,
+      "keyword_present": 218,
+      "keyword_count": 1119,
+      "distinct_description_lengths": 306,
+      "nonzero_comment_counts": 254
+    },
+    "delete": {
+      "has_code": 194,
+      "has_stack": 135,
+      "has_exc": 29,
+      "keyword_present": 0,
+      "keyword_count": 0,
+      "distinct_description_lengths": 313,
+      "nonzero_comment_counts": 254
+    }
+  },
+  "filing_time_verified": false,
+  "leakage_free_verified": false,
+  "predictions_sha256": "3d295feba8248a8580887d8fc38e67621e313613ad9fbbf8f485f77c95fd21a3"
+}

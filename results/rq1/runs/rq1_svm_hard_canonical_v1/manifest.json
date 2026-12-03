@@ -1,0 +1,61 @@
+{
+  "run_id": "rq1_svm_hard_canonical_v1",
+  "model": "svm",
+  "smoke": false,
+  "folds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "settings": {
+    "full": [
+      "title",
+      "description_clean",
+      "comments_model"
+    ],
+    "loo_title": [
+      "description_clean",
+      "comments_model"
+    ],
+    "loi_title": [
+      "title"
+    ],
+    "loo_description_clean": [
+      "title",
+      "comments_model"
+    ],
+    "loi_description_clean": [
+      "description_clean"
+    ],
+    "loo_comments_model": [
+      "title",
+      "description_clean"
+    ],
+    "loi_comments_model": [
+      "comments_model"
+    ]
+  },
+  "input_sha256": {
+    "data/processed/gold_v1.csv": "5ae3365e515e22ceb986859cb84c65a2b1d376872bd11a804033eeebf505da8e",
+    "results/rq3/configs/canonical_rq3_folds.csv": "8b73d39e6d9125366db2a59656207d82e42fb32dd95641a7cba7ece5c62ff95c",
+    "results/sensitivity/contamination_exclusion_v1/excluded_urls.csv": "b3063ac06900dcb9d76dec8275329a06e5a71ec72417af338ad8b6a573f0a8d5",
+    "src/rq1_final.py": "a9de3379d4437fe585aa5b7cbeeb9ae2a16de1267ee87f43cdc7340d1827d381",
+    "src/rq3_classical.py": "01e5bb9566d6a21eee8fb87bfca770a94712e8c3ef8825aa73eda7b3a714a8c1",
+    "src/rq3_matched_deletion.py": "25df756f6f9f41a87e7c2d5f67bc2a4ab975ea65feed46b60f92c409d388ad9b",
+    "src/rq1_matched_field_ablation.py": "c974457dfde7923e07d78a04fe35ad8591cdfa0a0cc0114321ea4fc016232ee3"
+  },
+  "encoder": null,
+  "normalization": null,
+  "versions": {
+    "python": "3.13.7",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1"
+  },
+  "classifier": "RQ3 classical SVM pipeline",
+  "masking": "none; hard field removal only",
+  "filler": "not used",
+  "input_warning": "archived comments may postdate filing"
+}

@@ -1,0 +1,28 @@
+{
+  "run_id": "contamination_exclusion_v2",
+  "method": "evaluation-only exclusion; no retraining",
+  "excluded_urls_sha256": "b3063ac06900dcb9d76dec8275329a06e5a71ec72417af338ad8b6a573f0a8d5",
+  "input_sha256": {
+    "data/processed/gold_v1.csv": "5ae3365e515e22ceb986859cb84c65a2b1d376872bd11a804033eeebf505da8e",
+    "results/sensitivity/contamination_exclusion_v1/excluded_urls.csv": "b3063ac06900dcb9d76dec8275329a06e5a71ec72417af338ad8b6a573f0a8d5",
+    "data/interim/sufficiency_labels.csv": "b4344c10b70afe5aeed87ef8822ae4781f722dafb973be2e43eb7dc6a82484d7",
+    "local_only/repair_inputs_hybrid_structural_fixed_v2.csv": "ed70f1bb456628da2396afe396d5636df36e6416d530bdab343b628dffd203d2",
+    "results/rq2_oof.csv": "75d79a2198b31d8813c18dd48e36aebe315eb2bf9c4861fa1004d3467d88091b",
+    "results/rq2_evaluation_subset.csv": "d68043e26f9e379c53e6b503cb694341ba5a9ae09f02f413c0c5b317238b38ae",
+    "results/rq4/v2/reveal_predictions.csv": "a5a9ef241959250dbf2420b565c0efac3dc8678f4005ba0fc1e1ca305743ee47",
+    "results/rq3/runs/rq3_hybrid_fixed_structural_v2_normal/predictions.csv": "2ec6c61caecfff8a786c6c2d6cbc953d7fb9bc2de380902c01cdce452e302c14",
+    "results/rq3/runs/rq3_hybrid_fixed_structural_v2_delete/predictions.csv": "3d295feba8248a8580887d8fc38e67621e313613ad9fbbf8f485f77c95fd21a3",
+    "results/rq3/tables/rq3_oof_hybrid_structural_corrected_normal.csv": "41566522e226a92da1150aa73dbd9f45cb201398a0a1b4bf9126d933780a282f",
+    "results/rq3/tables/rq3_oof_hybrid_structural_corrected_masked.csv": "b220195e8ea035da9617b87d1fef24e10605307e6b04e755a2b0216339d39896",
+    "results/rq3/setfit_verified/setfit_canonical_normal/rq3_setfit_normal.csv": "b5f623f1f1184fba193289d121aedee483653a170242a93829ba7dfc2b88e1f6",
+    "results/rq3/setfit_verified/setfit_canonical_masked/rq3_setfit_masked.csv": "2fdef6c01736567be0bd9ef62a68b4c61ffb6139c7fd8b1e59f633e6a2002331",
+    "results/rq3/runs/qwen3_8b_zeroshot_colab_v1/full_normal.csv": "93edf6510eae732f63544b2ac0785dc4cef461cb02ab00fdb585aa121f2fd11e",
+    "results/rq3/runs/qwen3_8b_zeroshot_colab_v1/full_masked.csv": "9b94f61a26c16cb5b723777fb5e3bc45c96b775566ca9b1a1ad190e76255f366",
+    "results/rq3/runs/qwen3_8b_zeroshot_colab_v1/report_normal.csv": "d3049315c2182e3ef5551231e74d1af9892e9996f458b930975e908054442e1c",
+    "results/rq3/runs/qwen3_8b_zeroshot_colab_v1/report_masked.csv": "6c4642bd204b2ee51f6c2487621c41d0f9a31a4576f3ba856dfa4a5c2997d149"
+  },
+  "script_sha256": "571a65eecd64e1b225f00c8cfee2198bc5fc81fd6f08da48a0e93be3af043f93",
+  "primary_cohorts_unchanged": true,
+  "training_time_contamination_removed": false,
+  "bootstrap_sampling": "Qwen: multinomial over sorted projects; other macro-F1: integer draws"
+}

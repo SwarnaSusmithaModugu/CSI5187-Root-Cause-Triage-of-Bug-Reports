@@ -1,0 +1,7 @@
+{
+  "run_id": "rq3_minilm_report_delete_v1_exclusion_v1",
+  "prediction_sha256": "e8b4b9c766335f8ce966ef1c661f5bbc08b7b9cbfd3f91fc53d9d1eb120be6ce",
+  "excluded_urls_sha256": "b3063ac06900dcb9d76dec8275329a06e5a71ec72417af338ad8b6a573f0a8d5",
+  "evaluation_only": true,
+  "training_time_exposure_removed": false
+}

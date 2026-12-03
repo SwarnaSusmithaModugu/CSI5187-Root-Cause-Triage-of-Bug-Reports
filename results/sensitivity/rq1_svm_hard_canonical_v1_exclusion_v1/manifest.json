@@ -1,0 +1,7 @@
+{
+  "run_id": "rq1_svm_hard_canonical_v1_exclusion_v1",
+  "prediction_sha256": "7eb46536428f8fc9d9ede6b183f1032457199d5df65f0f2c937efa1e4e750ac2",
+  "excluded_urls_sha256": "b3063ac06900dcb9d76dec8275329a06e5a71ec72417af338ad8b6a573f0a8d5",
+  "evaluation_only": true,
+  "training_time_exposure_removed": false
+}

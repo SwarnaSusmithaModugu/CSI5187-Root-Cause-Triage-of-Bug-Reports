@@ -2,6 +2,9 @@
 
 ## Status and information boundaries (Dec 2026 revision)
 
+The cumulative [findings register](FINDINGS_REGISTER.md) records evidence
+status, methodological corrections, and pending work across all four RQs.
+
 Gold v1: 369 unique URLs / 61 projects; 122 concurrency, 121 memory,
 126 semantic. SHA256:
 `5ae3365e515e22ceb986859cb84c65a2b1d376872bd11a804033eeebf505da8e`.
@@ -13,12 +16,96 @@ RQ2 annotated subset: 201 reports / 47 projects. RQ4 primary restoration
 cohort: 295 reports / 58 projects with a separate fold map. Report-only text is
 archived title + `description_clean`, not a verified filing-time snapshot.
 Full view adds `comments_model` under existing leak screening and remains
-retrospective.
+retrospective. All archived report fields share this unverified filing-time
+provenance limitation; neither cleaning nor screening proves they are
+leakage-free.
+
+The reviewed Qwen3 handoff under
+`results/rq3/runs/qwen3_8b_zeroshot_colab_v1/review/` has been matched by URL
+to frozen gold, folds, and all four original prediction files. Both normal
+conditions are verified at the record level; tokenizer-level input replay
+remains pending. The original placeholder-masked conditions are historical,
+not robustness evidence. One invalid prediction in each report-only
+condition remains an error. The independent audit's source ZIP hash differs
+from the original import's recorded ZIP hash; see
+[integration provenance](../../results/rq3/runs/qwen3_8b_zeroshot_colab_v1/review/INTEGRATION_PROVENANCE.md).
 
 Historical placeholder masking is preserved for provenance only and is not
 robustness evidence. Deletion-based analyses (if run) must use separate run IDs
 and cannot overwrite placeholder runs. Deletion is a sensitivity analysis, not
 a causal proof of model reasoning.
+
+The repair input builder uses repeated applications of the unchanged lexicon
+until no matches remain; a single pass left residual matches in seven report
+views. This fixed-point variant is distinct from the original one-pass
+placeholder protocol.
+The builder's `kw_present` and `kw_count` are original report-view diagnostic
+values, not deletion-model inputs. The separate `report_delete_kw_present`,
+`report_delete_kw_count`, `full_delete_kw_present`, and `full_delete_kw_count`
+are computed from their respective transformed text and must be zero.
+An existing private repair-input CSV created before these columns were added
+must not be treated as deletion-experiment-ready.
+
+The historical hybrid runners remain unchanged and do not implement deletion.
+The new matched hybrid comparison formats the complete full-view source first,
+using Qwen's field headers, then applies fixed-point deletion before TF-IDF.
+Its exception, description-length, and selection-keyword features are derived
+from each condition's text; keyword presence and counts are zero for deletion.
+It holds frozen `has_code` (194 reports) and `has_stack` (135 reports) fixed
+across conditions and retains comment-count metadata. The flags match the
+nonempty extracted code/stack fields but those raw fields are not model inputs.
+These covariates can retain information correlated with deleted keywords;
+the experiment is keyword-deletion sensitivity **conditional on fixed
+structural covariates**, not a keyword-free or causal test. Full-view text
+uses the Qwen source format but does not claim Qwen's tokenizer or truncation
+policy. The new normal control is not a replay of the historical hybrid.
+
+Three raw descriptions match an existing fix-reference pattern; two matches
+also occur in cleaned descriptions and one in extracted stack text. These are
+potential contamination risks. Targeted local inspection found that the two
+cleaned descriptions contain solution-related prose; one describes a fix as
+made and the other proposes one. The extracted-stack match is hypothetical.
+This does not prove that the proposals were final fixes, that gold labels
+leaked, or that the text was added after filing. The minimal private
+URL/field/matched-string list is `local_only/fix_reference_review_v1.csv`;
+case-level findings and the pending human review are recorded in
+[F-015](FINDINGS_REGISTER.md#f-015--targeted-fix-reference-review-verified-local-text-human-review-pending).
+The approved retrospective-input policy and frozen exclusion list are in
+[CONTAMINATION_RISKS.md](CONTAMINATION_RISKS.md); no descriptions or primary
+cohorts are silently altered. The netty raw description reproduces the nonblank
+added lines of its archive-linked public patch after whitespace normalization,
+so the planned raw-description historical reconstruction is blocked under the
+patch stop criterion. The two longer added lines were not found in its cleaned
+description or modeled comments.
+Evaluation-only run [contamination_exclusion_v3](../../results/sensitivity/contamination_exclusion_v3/manifest.json)
+removes the three prespecified cases from each applicable evaluation cohort,
+not training sets. The [case review](CONTAMINATION_RISKS.md#exclusion-sensitivity)
+reports class counts, original and reduced metrics, and project-cluster
+intervals; the primary cohorts, RQ4 freeze and saved predictions are unchanged.
+This sensitivity check does not establish that the remaining archive is clean.
+The user accepted `contamination_exclusion_v3` as final for the previously
+available predictions. New cleaned-baseline, SVM and MiniLM outputs have
+separate versioned evaluation-only sensitivities in
+[F-017](FINDINGS_REGISTER.md#f-017--cleaned-input-historical-baseline-adaptation-verified-new-runs-not-exact-replication)
+and [F-018](FINDINGS_REGISTER.md#f-018--matched-report-only-svm-and-minilm-deletion-verified-new-runs-exploratory-cis).
+The cleaned historical adaptation does not use raw issue bodies and is not an
+exact reconstruction of the original dataset or protocol.
+It requires the `nltk` package and its public `stopwords` corpus
+(`python -m nltk.downloader stopwords`). Its manifest records the NLTK version
+and English corpus digest, along with recovered source and frozen input hashes.
+The [manifest normalization record](../../results/sensitivity/manifest_path_normalization_v1.json)
+tracks a metadata-only conversion of machine-specific source keys to relative
+paths and updated dependent manifest hashes. Private original manifests and
+repair inputs remain excluded from Git; predictions and metrics are unchanged.
+The two `hirsch_cleaned_*_smoke_v1` manifests record the pre-optimization
+runner's source hash; the current runner is the later cached-stemming version
+and therefore does not match that historical hash. The v2 smoke runs and full
+runs record the current runner hash, and v1/v2 smoke predictions and selected
+hyperparameters were checked identical. The scoped Git attributes preserve
+the recorded line endings of the newly registered artifacts and their tracked
+inputs; local-only dependencies still require byte-identical copies.
+The earlier `rq3_hybrid_cleaned_view_v1_smoke` runs
+used a superseded all-zero structural policy and are not full-run results.
 
 The silver focused set (454 rows) is weak-labeled, two-class, and pending
 author validation. It is not headline gold-evaluation evidence.
@@ -172,6 +259,32 @@ decision. A leakage scan found 106 reports with at least one flagged pre-fix
 comment; 143 comment values were masked in the frozen model field.
 
 ## 4. RQ1 final
+
+The later [canonical hard-field comparison](FINDINGS_REGISTER.md#f-019--canonical-hard-field-ablations-verified-new-runs-exploratory-cis)
+adds URL-keyed SVM and MiniLM predictions, paired project-cluster intervals,
+and separate three-case evaluation-only sensitivities. The seven SVM hard
+scores reproduce the earlier saved table; the MiniLM results are new.
+The new comparison does not use length-matched filler. Full-view comments
+remain retrospective and their filing-time availability is unverified.
+
+The separate [creation-time holdout](FINDINGS_REGISTER.md#f-020--creation-time-retrospective-holdout-verified-new-run-provenance-qualified)
+uses archived creation and linked-commit timestamps. It is not proof that the
+archived text or human labels were available at the temporal cutoff.
+
+### Prepared independent review samples
+
+[repair_v1](../../results/review_samples/repair_v1/manifest.json) freezes
+100 gold URLs stratified by class (33 concurrency, 33 memory, 34 semantic) and
+50 sampled errors from the 93 Qwen report-normal errors, seed 42. The sample
+files and separate blank reviewer sheets are preparation only: no synthetic
+replacement descriptions, human reviews, agreement statistics, adjudication,
+or robustness predictions have been produced. Two reviewers must work
+independently; record plausibility and contradiction for generated
+replacements, then agreement and adjudication. Error-coding categories are
+insufficient evidence, category ambiguity, misinterpreted observed evidence,
+lexical-cue reliance consistent with the text, output-format failure, and
+other/unclear. Code observable evidence rather than inferred model reasoning.
+Do not treat generated corruption as a newly verified label.
 
 Project-grouped five-fold results using title, cleaned description, and
 leak-masked comments:

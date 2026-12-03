@@ -1,0 +1,78 @@
+{
+  "purpose": "Replace machine-specific manifest key paths with repository-relative paths; preserve recorded source hashes and predictions. Update dependent manifest hashes.",
+  "private_originals": "local_only/checkpoint_manifest_backups_v1",
+  "manifest_sha256": {
+    "results/review_samples/repair_v1/manifest.json": {
+      "before": "49d2d045d6d99c95ad0aa5891b98b5fd66590dabd2b94ac2b3319d4948b7faee",
+      "after": "f5131ef2ffa51e1971e4c7e95d71fbf61c7b830271b1a7f2fef8add219b49428"
+    },
+    "results/rq1/runs/rq1_minilm_hard_canonical_v1/manifest.json": {
+      "before": "113007ee27b0188b3774d81aafb6d1f84f61737438fd25920e5ed565cc08ee23",
+      "after": "114a9a180b09700fffdc3ffcc35f871d3a5a2fe676c242f3fdf3406e3c23ef1a"
+    },
+    "results/rq1/runs/rq1_minilm_hard_smoke_v1/manifest.json": {
+      "before": "8bc5df951406754c308245d575fa48e51d6ce00f32cb0db1b047cae6d73f1513",
+      "after": "52acdb676c44e943e4fc7df90fbae4884de27a63e004438e45aa08f98d3c0697"
+    },
+    "results/rq1/runs/rq1_svm_hard_canonical_v1/manifest.json": {
+      "before": "97b431e42b7fcd25f9fcc1b21262f9c2e412c254183211bc823560921a98ecec",
+      "after": "1a5e7fd9d89201557a2cabf127d64c764f63f884078e8f1d914f9db81a02e4f2"
+    },
+    "results/rq1/runs/rq1_svm_hard_smoke_v1/manifest.json": {
+      "before": "d47c246f85c062735a9035af60e4fe7806c41eaac10ea1d2afc67f501e5ece3e",
+      "after": "5eeb5e23380984938c3c17c3ec2767c7a68921ea894e9d7a6c03dde689b77ea5"
+    },
+    "results/rq3/runs/hirsch_cleaned_grouped_smoke_v1/manifest.json": {
+      "before": "bd114f15ba2d60a50f43836817167096dd1618c0d98397d3b3110f308dfae7ff",
+      "after": "94f57f765dfbe34a74392228cbe2101cd679a3aa6619a2960baa921d6d0e7a2d"
+    },
+    "results/rq3/runs/hirsch_cleaned_grouped_smoke_v2/manifest.json": {
+      "before": "dfa77b9889e51b098a3dd1197ca66a8b2155d2f6bc003e7420964d28e41b2ade",
+      "after": "9e8b523ace21aa4090423419b55a2686f9a2c60deb41f95c984a0d13a1912c08"
+    },
+    "results/rq3/runs/hirsch_cleaned_grouped_v1/manifest.json": {
+      "before": "4802914ef0f110053ee78ff86bd892c7c3425f58e5df7bd149a6c7fbf994a5a3",
+      "after": "9d9d94a75a24f181e6e22c354aa728ca2dc16c0fbbc17397b4630c8c4e2f890c"
+    },
+    "results/rq3/runs/hirsch_cleaned_random100_v1/manifest.json": {
+      "before": "d1520d5f460f6a27e2dbe1ddda2f9734e71548bb1911954db71daadb2b26642f",
+      "after": "e5fbb5c8709e07fdffe92331f42d1b1f418d15aa21a80f92f38404a4e1deb145"
+    },
+    "results/rq3/runs/hirsch_cleaned_random_smoke_v1/manifest.json": {
+      "before": "556d4624fb4318531c2b2eabc2a51d5f5d212ac3efaae4df83b1e979a50f63da",
+      "after": "11c0e0d7e20e564fd76d410d95a2eca3d7e8245c2e26f2657b36d9c5083896de"
+    },
+    "results/rq3/runs/hirsch_cleaned_random_smoke_v2/manifest.json": {
+      "before": "6c14d1ee0b7ac8a49554e38878131342e4155d688c33a63fea1b7e590f071b71",
+      "after": "7db78222e325ab6daf13d22c9873b63456c031d60d342f70d83e236d3cdcb17b"
+    },
+    "results/rq3/runs/rq3_minilm_report_delete_smoke_v1/manifest.json": {
+      "before": "65cd57a4eb79ec4cb650b7456faf82bfe0f0d1f43d3a79bc5639657d733bdfa2",
+      "after": "c36065cc4113cae30a3c95eb1e7627b9f58b2504d3cde8dbbf223bebf44e5e69"
+    },
+    "results/rq3/runs/rq3_minilm_report_delete_v1/manifest.json": {
+      "before": "01edaae31b9057161cd99f4fdef2201b3336cd107803dcffd6825f5c3a3661d1",
+      "after": "b3950d25c59eedaeb5e1bcade8ef7cc9bcf24c1a4a76fa159549d17f60745f27"
+    },
+    "results/rq3/runs/rq3_svm_report_delete_smoke_v1/manifest.json": {
+      "before": "671e9b1c0e7071d50ab83a2c9a4b700896593f8251961da8aa610cbf1e499521",
+      "after": "3078c2f61b1e7e62484f08d2dbca8e95352788f663c0606ff59f12f4b9ada9be"
+    },
+    "results/rq3/runs/rq3_svm_report_delete_v1/manifest.json": {
+      "before": "9b29fd2c0ab200782acb0ce22033ea1ec390dcc0f61361a0a73ef2084d9656ac",
+      "after": "c93f2fbbdad68229966db07af4f5e21127df050d6864b20a8e59d1317d1b3c40"
+    },
+    "results/rq3/runs/rq3_temporal_report_smoke_v1/manifest.json": {
+      "before": "b449d33cfe6610d5809cc2faa80890816a20a28d724808e57935aec92e0c3f04",
+      "after": "9a17c31d5fa36a5a614051ef1aeb16ce4c9b7bbf63f0ad619b2783c20512e6f7"
+    },
+    "results/rq3/runs/rq3_temporal_report_v1/manifest.json": {
+      "before": "43a4d6e035ce11141c9e05b67dc1720a0ea36678cc9186c51b90edeb9cfa77b8",
+      "after": "380b8f7d9c227dc1848e94f3693f8c24d4b08a5fafa19b0f983746ef2476ca24"
+    },
+    "results/sensitivity/hirsch_cleaned_exclusion_v1/manifest.json": {
+      "before": "9ad308e84b1b6907f76ba30f75646fb2308c8065d765c1bde38fd959524c8b38",
+      "after": "ace8f7e3c9accf47f32527dbd3177cb814245dd97bdc48204b4290d5acf787d0"
+    }
+  }
+}

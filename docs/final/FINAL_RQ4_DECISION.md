@@ -1,5 +1,8 @@
 # Final RQ4 Decision
 
+The cumulative [findings register](FINDINGS_REGISTER.md) summarizes this
+frozen result and its qualifications without replacing the RQ4 artifacts.
+
 ## Decision
 
 | Component | Decision | Basis |
@@ -40,6 +43,12 @@ report, so this is retrospective synthetic text restoration rather than a
 demonstrated interactive acquisition workflow. Code and stack excerpts are
 derived from the description and can overlap; overlap flags do not prove
 independent evidence.
+
+The additional [three-case evaluation-only sensitivity](CONTAMINATION_RISKS.md#exclusion-sensitivity)
+uses 292 reports / 58 projects and leaves the frozen primary RQ4 unchanged.
+B3 minus B0 macro-F1 is +0.010099, with project-cluster 95% CI
+[-0.037004, +0.049735]; the qualified conclusion is unchanged. This check
+cannot remove possible training-time exposure.
 
 ## Exact final-paper findings paragraph
 

@@ -1,0 +1,307 @@
+{
+  "audit_name": "Qwen3-8B Four-Condition Independent Audit",
+  "source_file": "CSI5187_Qwen3_8B_ALL_FOUR_CONDITIONS.zip",
+  "source_sha256": "c5151c08ceda51fb6ac61efd16ef7776c966827dd48a6e26374613a9bc7d6b0d",
+  "gold_dataset_verified": true,
+  "gold_sha256_matches_frozen_manifest": true,
+  "canonical_folds_verified": true,
+  "61_projects": true,
+  "frozen_manifest_model": "Qwen/Qwen3-8B",
+  "frozen_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "frozen_prompt_sha256": "d5527276d152da3f8adf54ef6bb05fd06676fe3f69930538b4a8319772a7c6c0",
+  "archived_input_hashes_match_manifest": {
+    "canonical_folds_sha256": "8b73d39e6d9125366db2a59656207d82e42fb32dd95641a7cba7ece5c62ff95c",
+    "masking_sha256": "31d80171d2e173298d0a1dce838c215e96daf95df35fc517e756ab627ce3699f",
+    "lexicon_sha256": "04f36a0650a84d9b9114ee04b76447c132e1cab6c3876c271ec8c75eadc0705e"
+  },
+  "full_predictions_byte_identical_to_original_package": {
+    "full_normal": true,
+    "full_masked": true
+  },
+  "report_only_five_pilot_records_identical_to_original_package": true,
+  "all_369_unique_URLs_matching_gold_labels_and_folds": true,
+  "summary_metrics_json_and_csv_recomputed_consistent": true,
+  "metrics": {
+    "full_normal": {
+      "n": 369,
+      "macro_f1": 0.7565878403179269,
+      "accuracy": 0.7615176151761518,
+      "correct": 281,
+      "valid": 369,
+      "invalid": 0,
+      "truncated": 17,
+      "visible_comments": 251,
+      "class_f1": {
+        "concurrency": 0.768595041322314,
+        "memory": 0.7093596059113301,
+        "semantic": 0.7918088737201365
+      },
+      "confusion": [
+        [
+          93,
+          6,
+          23,
+          0
+        ],
+        [
+          21,
+          72,
+          28,
+          0
+        ],
+        [
+          6,
+          4,
+          116,
+          0
+        ]
+      ]
+    },
+    "full_masked": {
+      "n": 369,
+      "macro_f1": 0.6006562130867464,
+      "accuracy": 0.6151761517615176,
+      "correct": 227,
+      "valid": 369,
+      "invalid": 0,
+      "truncated": 17,
+      "visible_comments": 251,
+      "class_f1": {
+        "concurrency": 0.5742574257425742,
+        "memory": 0.5591397849462365,
+        "semantic": 0.6685714285714286
+      },
+      "confusion": [
+        [
+          58,
+          9,
+          55,
+          0
+        ],
+        [
+          17,
+          52,
+          52,
+          0
+        ],
+        [
+          5,
+          4,
+          117,
+          0
+        ]
+      ]
+    },
+    "report_normal": {
+      "n": 369,
+      "macro_f1": 0.745974820483004,
+      "accuracy": 0.7479674796747967,
+      "correct": 276,
+      "valid": 368,
+      "invalid": 1,
+      "truncated": 1,
+      "visible_comments": 0,
+      "class_f1": {
+        "concurrency": 0.7214611872146118,
+        "memory": 0.7441860465116279,
+        "semantic": 0.7722772277227723
+      },
+      "confusion": [
+        [
+          79,
+          8,
+          34,
+          1
+        ],
+        [
+          15,
+          80,
+          26,
+          0
+        ],
+        [
+          3,
+          6,
+          117,
+          0
+        ]
+      ]
+    },
+    "report_masked": {
+      "n": 369,
+      "macro_f1": 0.6042284230011562,
+      "accuracy": 0.6178861788617886,
+      "correct": 228,
+      "valid": 368,
+      "invalid": 1,
+      "truncated": 1,
+      "visible_comments": 0,
+      "class_f1": {
+        "concurrency": 0.5567010309278351,
+        "memory": 0.5816326530612245,
+        "semantic": 0.6743515850144092
+      },
+      "confusion": [
+        [
+          54,
+          12,
+          55,
+          1
+        ],
+        [
+          15,
+          57,
+          49,
+          0
+        ],
+        [
+          3,
+          6,
+          117,
+          0
+        ]
+      ]
+    }
+  },
+  "paired_with_minus_without_comments": {
+    "normal": {
+      "full": "full_normal",
+      "report": "report_normal",
+      "delta_macro_f1": 0.01061301983492291,
+      "delta_accuracy": 0.013550135501355087,
+      "changed_predictions": 52,
+      "full_only_correct": 22,
+      "report_only_correct": 17,
+      "both_correct": 259,
+      "both_incorrect": 71,
+      "mcnemar_exact_two_sided_p": 0.5223973804968411,
+      "project_cluster_bootstrap_macro_f1_ci95": [
+        -0.02098954289535842,
+        0.05220010319091452
+      ],
+      "project_cluster_bootstrap_accuracy_ci95": [
+        -0.015465518345392894,
+        0.05627858057435518
+      ]
+    },
+    "masked": {
+      "full": "full_masked",
+      "report": "report_masked",
+      "delta_macro_f1": -0.003572209914409763,
+      "delta_accuracy": -0.0027100271002710175,
+      "changed_predictions": 53,
+      "full_only_correct": 18,
+      "report_only_correct": 19,
+      "both_correct": 209,
+      "both_incorrect": 123,
+      "mcnemar_exact_two_sided_p": 1.0,
+      "project_cluster_bootstrap_macro_f1_ci95": [
+        -0.038690278457177485,
+        0.04130881836854773
+      ],
+      "project_cluster_bootstrap_accuracy_ci95": [
+        -0.034884445862089025,
+        0.03831450999239055
+      ]
+    }
+  },
+  "masked_penalty_normal_minus_masked": {
+    "full": {
+      "delta_macro_f1": 0.15593162723118048,
+      "project_cluster_bootstrap_ci95": [
+        0.11806249494167707,
+        0.1999304992304461
+      ]
+    },
+    "report": {
+      "delta_macro_f1": 0.1417463974818478,
+      "project_cluster_bootstrap_ci95": [
+        0.1089894711932958,
+        0.18342148917829737
+      ]
+    }
+  },
+  "subgroup_exploration": {
+    "comments_visible": {
+      "n": 251,
+      "normal": {
+        "delta_macro_f1": 0.02616418433478307,
+        "delta_accuracy": 0.027888446215139417,
+        "changed_predictions": 49
+      },
+      "masked": {
+        "delta_macro_f1": 0.016630213876244748,
+        "delta_accuracy": 0.015936254980079667,
+        "changed_predictions": 41
+      }
+    },
+    "no_comments_visible": {
+      "n": 118,
+      "normal": {
+        "delta_macro_f1": -0.018302980274811365,
+        "delta_accuracy": -0.016949152542372836,
+        "changed_predictions": 3
+      },
+      "masked": {
+        "delta_macro_f1": -0.04599051741908883,
+        "delta_accuracy": -0.0423728813559322,
+        "changed_predictions": 12
+      }
+    },
+    "full_input_untruncated": {
+      "n": 352,
+      "normal": {
+        "delta_macro_f1": 0.019620007210058077,
+        "delta_accuracy": 0.022727272727272707,
+        "changed_predictions": 46
+      },
+      "masked": {
+        "delta_macro_f1": -0.004265486927919615,
+        "delta_accuracy": -0.0028409090909091717,
+        "changed_predictions": 48
+      }
+    },
+    "full_input_truncated": {
+      "n": 17,
+      "normal": {
+        "delta_macro_f1": -0.12222222222222223,
+        "delta_accuracy": -0.17647058823529416,
+        "changed_predictions": 6
+      },
+      "masked": {
+        "delta_macro_f1": 0.022440087145969456,
+        "delta_accuracy": 0.0,
+        "changed_predictions": 5
+      }
+    }
+  },
+  "invalid_outputs": [
+    {
+      "setting": "report_normal",
+      "url": "https://github.com/Automattic/simplenote-android/issues/109",
+      "gold_label": "concurrency",
+      "raw_output": "network"
+    },
+    {
+      "setting": "report_masked",
+      "url": "https://github.com/Automattic/simplenote-android/issues/109",
+      "gold_label": "concurrency",
+      "raw_output": "network"
+    }
+  ],
+  "bootstrap": {
+    "resampling_unit": "project",
+    "project_count": 61,
+    "replicates": 10000,
+    "seed": 20261202,
+    "method": "paired multinomial project-cluster bootstrap, 95% percentile interval; original per-project counts are resampled with replacement"
+  },
+  "warnings": [
+    "The archived comments may be recorded after the issue was filed; retrospective evaluation, not prospective deployment.",
+    "Full inputs have a 5000-character and 2048-total-token cap; 17 full texts truncated versus 1 report-only text.",
+    "The full condition adds a Comments section even when no comment text remains. This is not a pure causal estimate of the informational value of comments.",
+    "No attention_mask supplied in original inference model.generate; transformer warning observed; preserved for comparability.",
+    "One invalid output in each report-only condition was scored incorrect, not omitted.",
+    "Project-bootstrap intervals for comments contrasts contain zero. Avoid claiming a reliable improvement from comments."
+  ]
+}

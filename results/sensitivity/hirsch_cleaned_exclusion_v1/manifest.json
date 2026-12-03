@@ -1,0 +1,19 @@
+{
+  "run_id": "hirsch_cleaned_exclusion_v1",
+  "input_sha256": {
+    "data/processed/gold_v1.csv": "5ae3365e515e22ceb986859cb84c65a2b1d376872bd11a804033eeebf505da8e",
+    "results/sensitivity/contamination_exclusion_v1/excluded_urls.csv": "b3063ac06900dcb9d76dec8275329a06e5a71ec72417af338ad8b6a573f0a8d5",
+    "scripts/hirsch_sensitivity.py": "37628de89387190423dd6f2ca35a11cdceb6d24e78bdab26d48c858ec90ef158",
+    "results/rq3/runs/hirsch_cleaned_random100_v1/manifest.json": "e5fbb5c8709e07fdffe92331f42d1b1f418d15aa21a80f92f38404a4e1deb145",
+    "results/rq3/runs/hirsch_cleaned_random100_v1/predictions.csv": "f969807aec1ee2622f08c1b73a84cef959877c12d000d9ae14f546720e4333f2",
+    "results/rq3/runs/hirsch_cleaned_grouped_v1/manifest.json": "9d9d94a75a24f181e6e22c354aa728ca2dc16c0fbbc17397b4630c8c4e2f890c",
+    "results/rq3/runs/hirsch_cleaned_grouped_v1/predictions.csv": "1c0db4a1740c6d8260ce9a50d900d3408eb7f367713977797a6e58f493bf683c"
+  },
+  "bootstrap": {
+    "n": 2000,
+    "seed": 42,
+    "unit": "project"
+  },
+  "evaluation_only": true,
+  "training_time_exposure_removed": false
+}

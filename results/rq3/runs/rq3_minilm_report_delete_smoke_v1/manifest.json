@@ -1,0 +1,69 @@
+{
+  "run_id": "rq3_minilm_report_delete_smoke_v1",
+  "model": "minilm",
+  "smoke": true,
+  "folds": [
+    1
+  ],
+  "text": "Qwen-compatible Title and Description formatted report",
+  "deletion": "fixed-point deletion after full report formatting",
+  "input_sha256": {
+    "data/processed/gold_v1.csv": "5ae3365e515e22ceb986859cb84c65a2b1d376872bd11a804033eeebf505da8e",
+    "results/rq3/configs/canonical_rq3_folds.csv": "8b73d39e6d9125366db2a59656207d82e42fb32dd95641a7cba7ece5c62ff95c",
+    "data/raw/keywordSearch/constants.py": "04f36a0650a84d9b9114ee04b76447c132e1cab6c3876c271ec8c75eadc0705e",
+    "local_only/repair_inputs_hybrid_structural_fixed_v2.csv": "ed70f1bb456628da2396afe396d5636df36e6416d530bdab343b628dffd203d2",
+    "src/masking.py": "31d80171d2e173298d0a1dce838c215e96daf95df35fc517e756ab627ce3699f",
+    "src/repair_masking.py": "87c11d63b2428ce2009f5915c04187ca083a2f9df315c3f7e64db3eeeb89f801",
+    "scripts/build_repair_inputs.py": "f7f6cf51e46e5a7ae3b561590f1d2719a40bb250d12cf7318e54239da4aa8a00",
+    "src/rq3_classical.py": "01e5bb9566d6a21eee8fb87bfca770a94712e8c3ef8825aa73eda7b3a714a8c1",
+    "src/rq3_matched_deletion.py": "25df756f6f9f41a87e7c2d5f67bc2a4ab975ea65feed46b60f92c409d388ad9b"
+  },
+  "encoder": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "file_sha256": {
+      "1_Pooling/config.json": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23",
+      "config.json": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+      "config_sentence_transformers.json": "061ca9d39661d6c6d6de5ba27f79a1cd5770ea247f8d46412a68a498dc5ac9f3",
+      "model.safetensors": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+      "README.md": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0",
+      "sentence_bert_config.json": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7",
+      "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+      "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+      "tokenizer_config.json": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    },
+    "max_seq_length": 256,
+    "normalize_embeddings": true,
+    "torch": "2.15.0+cpu",
+    "sentence_transformers": "6.3.0"
+  },
+  "versions": {
+    "python": "3.13.7",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1"
+  },
+  "metrics": {
+    "delete": {
+      "weighted_f1": 0.6166460983205752,
+      "macro_f1": 0.5952869866402771,
+      "mcc": 0.4133172845834936,
+      "accuracy": 0.6235294117647059,
+      "f1_concurrency": 0.5957446808510638,
+      "f1_memory": 0.725,
+      "f1_semantic": 0.46511627906976744
+    },
+    "normal": {
+      "weighted_f1": 0.7635022410491747,
+      "macro_f1": 0.7523064799660544,
+      "mcc": 0.6345973223618961,
+      "accuracy": 0.7647058823529411,
+      "f1_concurrency": 0.7555555555555555,
+      "f1_memory": 0.8205128205128205,
+      "f1_semantic": 0.6808510638297872
+    }
+  },
+  "classifier": "RQ2 balanced logistic regression on normalized embeddings"
+}

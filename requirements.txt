@@ -8,3 +8,4 @@ matplotlib
 pytest
 python-dotenv
 sentence-transformers
+nltk

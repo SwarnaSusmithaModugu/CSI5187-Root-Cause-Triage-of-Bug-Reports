@@ -1,0 +1,49 @@
+{
+  "run_id": "rq3_svm_report_delete_smoke_v1",
+  "model": "svm",
+  "smoke": true,
+  "folds": [
+    1
+  ],
+  "text": "Qwen-compatible Title and Description formatted report",
+  "deletion": "fixed-point deletion after full report formatting",
+  "input_sha256": {
+    "data/processed/gold_v1.csv": "5ae3365e515e22ceb986859cb84c65a2b1d376872bd11a804033eeebf505da8e",
+    "results/rq3/configs/canonical_rq3_folds.csv": "8b73d39e6d9125366db2a59656207d82e42fb32dd95641a7cba7ece5c62ff95c",
+    "data/raw/keywordSearch/constants.py": "04f36a0650a84d9b9114ee04b76447c132e1cab6c3876c271ec8c75eadc0705e",
+    "local_only/repair_inputs_hybrid_structural_fixed_v2.csv": "ed70f1bb456628da2396afe396d5636df36e6416d530bdab343b628dffd203d2",
+    "src/masking.py": "31d80171d2e173298d0a1dce838c215e96daf95df35fc517e756ab627ce3699f",
+    "src/repair_masking.py": "87c11d63b2428ce2009f5915c04187ca083a2f9df315c3f7e64db3eeeb89f801",
+    "scripts/build_repair_inputs.py": "f7f6cf51e46e5a7ae3b561590f1d2719a40bb250d12cf7318e54239da4aa8a00",
+    "src/rq3_classical.py": "01e5bb9566d6a21eee8fb87bfca770a94712e8c3ef8825aa73eda7b3a714a8c1",
+    "src/rq3_matched_deletion.py": "25df756f6f9f41a87e7c2d5f67bc2a4ab975ea65feed46b60f92c409d388ad9b"
+  },
+  "encoder": null,
+  "versions": {
+    "python": "3.13.7",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1"
+  },
+  "metrics": {
+    "delete": {
+      "weighted_f1": 0.5427237561691343,
+      "macro_f1": 0.5389266817838246,
+      "mcc": 0.30073430398261397,
+      "accuracy": 0.5411764705882353,
+      "f1_concurrency": 0.4489795918367347,
+      "f1_memory": 0.5555555555555556,
+      "f1_semantic": 0.6122448979591837
+    },
+    "normal": {
+      "weighted_f1": 0.6832568067862186,
+      "macro_f1": 0.6794556794556795,
+      "mcc": 0.5132219027854263,
+      "accuracy": 0.6823529411764706,
+      "f1_concurrency": 0.6818181818181818,
+      "f1_memory": 0.7027027027027027,
+      "f1_semantic": 0.6538461538461539
+    }
+  },
+  "classifier": "RQ3 classical SVM pipeline"
+}

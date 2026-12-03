@@ -1,0 +1,64 @@
+{
+  "run_id": "hirsch_cleaned_grouped_smoke_v1",
+  "protocol": "grouped",
+  "smoke": true,
+  "cohort_n": 369,
+  "text": "title + newline + description_clean",
+  "historical_deviations": [
+    "cleaned description instead of raw issue body",
+    "frozen 369-report gold cohort instead of historical sampled corpus",
+    "deterministic split seeds 0 through 99 instead of random_state=None",
+    "grouped protocol uses canonical outer folds and grouped shuffled inner folds"
+  ],
+  "input_sha256": {
+    "data/processed/gold_v1.csv": "5ae3365e515e22ceb986859cb84c65a2b1d376872bd11a804033eeebf505da8e",
+    "results/rq3/configs/canonical_rq3_folds.csv": "8b73d39e6d9125366db2a59656207d82e42fb32dd95641a7cba7ece5c62ff95c",
+    "data/raw/RUN_ml_experiment.py": "adec5ad9ecc6aeb22ac5122f8ea7e9a087b4a21c3dfbeed0ea108bc49abeb8d7",
+    "data/raw/mlClassifier/InputDataCreator.py": "3fa6f68210096b72f570b2b8a3a4ae12957b5183783ed118ef7fcddec0ee7624",
+    "src/hirsch_cleaned_adaptation.py": "731fd9b68678210c89d279e4f46b251ecea638e45392796ad18650f44a7428cb"
+  },
+  "nltk_english_stopwords_sha256": "f9e1c2ccbe044194ba3ee93b9d1fd134970440c34ed006b65ffec5450165a7ba",
+  "versions": {
+    "python": "3.13.7",
+    "nltk": "3.10.4",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1"
+  },
+  "model": "SnowballStemmer(ignore_stopwords=True), sklearn English stopwords, CountVectorizer, L2 TF without IDF, LinearSVC",
+  "grid": {
+    "vect__ngram_range": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "clf__loss": [
+      "hinge",
+      "squared_hinge"
+    ],
+    "clf__C": [
+      1
+    ]
+  },
+  "inner_scoring": "accuracy",
+  "inner_folds": 5,
+  "split_configurations": [
+    {
+      "split_id": 1,
+      "best_params": {
+        "clf__C": 1,
+        "clf__loss": "hinge",
+        "vect__ngram_range": [
+          1,
+          1
+        ]
+      },
+      "inner_accuracy": 0.6908206789315667
+    }
+  ]
+}
