@@ -1,132 +1,45 @@
-  # RQ3 Results
-  
-  ## Scope
-  
-  RQ3 compares project-grouped classical and hybrid root-cause classifiers on the
-  369-report frozen gold set. The saved experiments use five shuffled
-  `StratifiedGroupKFold` folds with seed 42. The normal setting uses title, cleaned
-  description, and leak-masked comments. The masked setting additionally masks
-  the selection-keyword shortcuts.
-  
-  The repository contains completed TF-IDF baselines and a nested grouped-CV
-  hybrid. No SetFit or zero-shot LLM result files or source scripts were found,
-  so those planned comparisons remain pending and are not described as completed.
-  
-  ## Completed results
-  
-  | Setting | Method | Macro-F1 | Concurrency | Memory | Semantic |
-  | --- | --- | ---: | ---: | ---: | ---: |
-  | Normal | Majority | 0.240 | 0.000 | 0.296 | 0.423 |
-  | Normal | Linear SVM | 0.689 | 0.656 | 0.723 | 0.689 |
-  | Normal | KNN | 0.555 | 0.593 | 0.643 | 0.429 |
-  | Normal | Decision tree | 0.595 | 0.543 | 0.682 | 0.561 |
-  | Masked | Majority | 0.240 | 0.000 | 0.296 | 0.423 |
-  | Masked | Linear SVM | 0.667 | 0.622 | 0.667 | 0.712 |
-  | Masked | KNN | 0.545 | 0.574 | 0.613 | 0.447 |
-  | Masked | Decision tree | 0.587 | 0.511 | 0.564 | 0.686 |
-  | Normal | Hybrid | 0.770 | 0.774 | 0.790 | 0.746 |
-  | Masked | Hybrid | 0.700 | 0.655 | 0.712 | 0.734 |
-  
-  Normal-to-masked macro-F1 drops were 0.022 for SVM, 0.010 for KNN, and 0.008
-  for the tree. The hybrid decreased from 0.770 to 0.700 when masked. The normal
-  hybrid versus plain normal SVM comparison had exact McNemar p=0.0005.
-  
-  The keyword shortcut baseline is 0.773. It is an artifact baseline, not a
-  model target or independent test result. The normal hybrid is below that
-  shortcut baseline, and the masked hybrid remains above the majority baseline
-  but below the shortcut baseline.
-  
-  ## Reproduction and artifacts
-  
-  From the repository root:
-  
-  ```powershell
-  .venv\Scripts\python.exe src\rq3_classical.py
-  .venv\Scripts\python.exe src\rq3_hybrid.py
-  ```
-  
-  Both scripts use the frozen `data/processed/gold_v1.csv`, seed 42, and write
-  these canonical tables:
-  
-  - `results/rq3/tables/rq3_oof_normal.csv`
-  - `results/rq3/tables/rq3_oof_masked.csv`
-  - `results/rq3/tables/rq3_oof_hybrid_normal.csv`
-  - `results/rq3/tables/rq3_oof_hybrid_masked.csv`
-  
-  Each table contains 369 OOF rows and its original prediction schema. The
-  scripts were path-checked without rerunning the expensive model experiments.
-  No RQ3 figures are currently present; figure directories should be created
-  only when a reproducible figure source is added.
-  
-  ## Structural-feature correction audit
-  
-  The public hybrid runner reads nonexistent `description_has_stack` and
-  `description_has_code` columns and silently backfilled zero values. The frozen
-  gold instead contains `has_stack` and `has_code`, both derived from
-  description text by `src/clean.py` and both nonconstant:
-  135/369 reports have `has_stack=True` and 194/369 have `has_code=True`.
-  The corrected implementation is
-  `src/rq3_hybrid_structural_corrected.py`; it is run as a module:
-  
-  ```powershell
-  .venv\Scripts\python.exe -m src.rq3_hybrid_structural_corrected
-  ```
-  
-  It preserves the legacy five-fold, seed-42, nested-CV configuration and adds
-  URL, project, fold, and experiment IDs to separate corrected outputs. The
-  archived legacy files and scores remain unchanged.
-  
-  | Setting | Legacy macro-F1 | Corrected macro-F1 | Change | Changed predictions |
-  | --- | ---: | ---: | ---: | ---: |
-  | Normal | 0.769849 | 0.767437 | -0.002412 | 8 |
-  | Masked | 0.700329 | 0.703271 | +0.002942 | 28 |
-  
-  The normal correction did not improve held-out performance. The masked
-  correction slightly improved macro-F1, but the paired accuracy bootstrap
-  interval includes zero in both settings and exact McNemar p-values were 1.0.
-  The masked and normal feature policies remain different: masked evaluation
-  removes explicit keyword/exception numeric features, so the masked difference
-  cannot be attributed to text masking alone.
+# RQ3 Results (frozen gold, grouped OOF)
 
-  ## SetFit experiments — completed
+## Status
 
-SetFit experiments were completed for both normal and masked settings using the frozen 369-report gold dataset and the five canonical project-grouped folds (seed 42). The model used was `sentence-transformers/paraphrase-mpnet-base-v2`, with `setfit.Trainer`, one training epoch, 20 iterations, batch size 4, and 2 samples per label.
+RQ3 uses the frozen 369-report gold dataset and grouped-by-project canonical
+folds. This page separates active comparable rows from historical placeholder
+runs. Invalid generations (if any) are counted as wrong for accuracy and as a
+fourth prediction label for MCC where noted.
 
-The normal setting used title, cleaned description, and leak-masked comments. The masked setting additionally applied the selection-keyword masking procedure using the project's masking lexicon.
+## Active result table
 
-| Setting | Method | Macro-F1 | Accuracy |
-| --- | --- | ---: | ---: |
-| Normal | SetFit | 0.797 | 0.797 |
-| Masked | SetFit | 0.792 | 0.791 |
+| Model | View | Training/test mode | n | Macro-F1 | Weighted-F1 | MCC | Accuracy | Invalid | Run ID |
+|---|---|---|---:|---:|---:|---:|---:|---:|---|
+| Hybrid (structural corrected) | full | grouped 5-fold OOF | 369 | 0.767437 | 0.767130 | 0.651825 | 0.766938 | 0 | `rq3_hybrid_structural_corrected_v1` |
+| Hybrid (structural corrected) | report-masked (`<KW>`) | grouped 5-fold OOF | 369 | 0.703271 | 0.703639 | 0.558737 | 0.704607 | 0 | `rq3_hybrid_structural_corrected_v1` |
+| SetFit canonical | full | grouped 5-fold OOF | 369 | 0.797007 | 0.796849 | 0.695250 | 0.796748 | 0 | `setfit_canonical_normal_004` |
+| SetFit canonical | report-masked (`<KW>`) | grouped 5-fold OOF | 369 | 0.791607 | 0.791999 | 0.687841 | 0.791328 | 0 | `setfit_canonical_masked_004` |
+| Qwen3 8B zero-shot | full | grouped 5-fold OOF, imported run | 369 | 0.756588 | 0.757098 | 0.653113* | 0.761518 | 0 | `qwen3_8b_zeroshot_colab_v1` |
+| Qwen3 8B zero-shot | report | grouped 5-fold OOF, imported run | 369 | 0.745975 | 0.746265 | 0.635477* | 0.747967 | 1 | `qwen3_8b_zeroshot_colab_v1` |
 
-Per-class F1 scores were:
+\* MCC uses invalid as a fourth prediction label for Qwen rows.
 
-| Setting | Concurrency | Memory | Semantic |
-| --- | ---: | ---: | ---: |
-| Normal SetFit | 0.795 | 0.810 | 0.786 |
-| Masked SetFit | 0.758 | 0.790 | 0.827 |
+## Historical placeholder runs (not headline robustness)
 
-The normal-to-masked macro-F1 decrease was approximately 0.0054 (0.54 percentage points). SetFit therefore showed relatively stable performance under the additional masking procedure. Its semantic-class F1 increased from 0.786 to 0.827, while concurrency and memory F1 decreased.
+These are preserved for provenance only and should not be used as evidence that
+selection-keyword dependence was removed:
 
-The SetFit experiments produced 369 out-of-fold predictions per setting, covering all 61 projects. Both runs completed across five folds. The model revision was not pinned, so exact reproduction may depend on the model revision available when the experiment is rerun.
+| Model | View | n | Macro-F1 | Weighted-F1 | MCC | Accuracy | Invalid | Status |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| Qwen3 8B zero-shot | full-masked (`<KW>`) | 369 | 0.600656 | 0.601505 | 0.458439* | 0.615176 | 0 | historical placeholder |
+| Qwen3 8B zero-shot | report-masked (`<KW>`) | 369 | 0.604228 | 0.605050 | 0.461137* | 0.617886 | 1 | historical placeholder |
 
-The normal SetFit run achieved a macro-F1 of 0.797, compared with 0.767 for the corrected normal hybrid. In the masked setting, SetFit achieved 0.792 compared with 0.703 for the corrected masked hybrid. These are comparisons of project-grouped OOF estimates, not results on an independent test set.
+\* MCC uses invalid as a fourth prediction label.
 
-Files:
-- `rq3_setfit_normal.csv`
-- `rq3_setfit_masked.csv`
-- `rq3_setfit_normal_fold1.csv` through `rq3_setfit_normal_fold5.csv`
-- `rq3_setfit_masked_fold1.csv` through `rq3_setfit_masked_fold5.csv`
-- Normal and masked run manifests and metrics JSON files.
-  
-  ## Limitations and pending work
-  
-  These are project-grouped OOF estimates, not an untouched independent test.
-  The normal setting includes comments after leakage masking, while the masked
-  setting removes the selected keyword shortcuts; comparisons must retain those
-  information boundaries. The keyword-selected gold sample and shortcut baseline
-  limit generalization.
+## Provenance and files
 
-  Zero-shot LLM: not started. No publicly available instruction-tuned checkpoint
-  was downloaded or executed, and no prompt, model revision, parse-failure
-  statistics, or LLM predictions are claimed.
+- Classical/hybrid OOF tables: `results/rq3/tables/`
+- SetFit canonical outputs: `results/rq3/setfit_verified/`
+- Imported Qwen3 run: `results/rq3/runs/qwen3_8b_zeroshot_colab_v1/`
+  - `manifest.json` and `import_audit.json` preserved
+  - `recomputed_metrics.csv` generated by import validation
+
+Tokenizer-level replay of notebook input construction for Qwen3 is still marked
+pending; import validation currently guarantees schema, identity, hash, and
+metrics consistency of the recovered artifacts.

@@ -1,0 +1,15 @@
+{
+  "condition": "report_masked",
+  "n": 369,
+  "macro_f1": 0.6042284230011562,
+  "accuracy": 0.6178861788617886,
+  "invalid": 1,
+  "truncated": 1,
+  "reports_with_visible_comments": 0,
+  "class_f1": {
+    "concurrency": 0.5567010309278351,
+    "memory": 0.5816326530612245,
+    "semantic": 0.6743515850144092
+  },
+  "total_inference_seconds": 182.314
+}

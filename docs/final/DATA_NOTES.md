@@ -1,5 +1,28 @@
 # Dataset and experiment notes
 
+## Status and information boundaries (Dec 2026 revision)
+
+Gold v1: 369 unique URLs / 61 projects; 122 concurrency, 121 memory,
+126 semantic. SHA256:
+`5ae3365e515e22ceb986859cb84c65a2b1d376872bd11a804033eeebf505da8e`.
+Canonical RQ3 folds SHA256:
+`8b73d39e6d9125366db2a59656207d82e42fb32dd95641a7cba7ece5c62ff95c`.
+Do not regenerate or mutate these artifacts.
+
+RQ2 annotated subset: 201 reports / 47 projects. RQ4 primary restoration
+cohort: 295 reports / 58 projects with a separate fold map. Report-only text is
+archived title + `description_clean`, not a verified filing-time snapshot.
+Full view adds `comments_model` under existing leak screening and remains
+retrospective.
+
+Historical placeholder masking is preserved for provenance only and is not
+robustness evidence. Deletion-based analyses (if run) must use separate run IDs
+and cannot overwrite placeholder runs. Deletion is a sensitivity analysis, not
+a causal proof of model reasoning.
+
+The silver focused set (454 rows) is weak-labeled, two-class, and pending
+author validation. It is not headline gold-evaluation evidence.
+
 ## 1. Dataset provenance and freeze
 
 The extracted release contains 54,755 issues from 103 projects. Of these,
@@ -188,8 +211,9 @@ These are report-vocabulary terms, not the C/M selection keywords.
 
 The detailed RQ3 report is [RQ3_RESULTS.md](RQ3_RESULTS.md). The four
 saved OOF tables are organized under `results/rq3/tables/`; their schemas and
-369-row contents are unchanged. SetFit and zero-shot LLM comparisons are not
-present in this repository and remain pending.
+369-row contents are unchanged. SetFit canonical outputs and imported Qwen3
+zero-shot outputs are now present with run manifests; Qwen3 remains
+metadata-verified with tokenizer replay still pending.
 
 Grouped five-fold classical results:
 
@@ -293,7 +317,8 @@ not two-coder agreement.
 
 - Gold labels and the 0.773 keyword baseline reflect keyword-selected
   sampling, so gold precision may overstate wild-pool precision.
-- Grouped-by-project cross-validation is retained; random CV was not used.
+- Grouped-by-project cross-validation is the headline protocol; any random-CV
+  controls are historical diagnostics and not primary evidence.
 - Comments cover only 69% of reports under the authored-date cutoff.
 - The silver labels are weak supervision from commit evidence, not
   independent ground truth.
@@ -369,7 +394,9 @@ and `has_code` fields derived from the cleaned description. A separate
 `rq3_hybrid_structural_corrected_v1` runner was evaluated and saved under
 `results/rq3/tables/` without changing any archived RQ3 files.
 
-SetFit and zero-shot LLM remain blocked/not started, and ECCR is not started.
+SetFit canonical and imported Qwen3 zero-shot artifacts are present in
+repository outputs; Qwen3 tokenizer-level input replay remains pending.
+ECCR remains not started.
 
 ## 11. RQ4 cohort and information boundaries
 
