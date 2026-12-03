@@ -1,0 +1,21 @@
+{
+  "zip_sha256": "a942ca623d07151e7735da24bd54088fd28aa618bd2bace42db45bcd12d3f309",
+  "files_sha256": {
+    "full_masked.csv": "9b94f61a26c16cb5b723777fb5e3bc45c96b775566ca9b1a1ad190e76255f366",
+    "full_masked_metrics.json": "4d65bdcb29fd41b7f41134291b9b7ae594b09908af3a9481265296670b5fc8a8",
+    "full_normal.csv": "93edf6510eae732f63544b2ac0785dc4cef461cb02ab00fdb585aa121f2fd11e",
+    "full_normal_metrics.json": "aabd21b3bfd866fb9038bbd501e4031e57095e3e0fbfba5288ccb57b6c7a63ab",
+    "manifest.json": "3ddd97c0c7c1e84a360526609965d127f09592cc815ed49d059504183203a653",
+    "report_masked.csv": "6c4642bd204b2ee51f6c2487621c41d0f9a31a4576f3ba856dfa4a5c2997d149",
+    "report_masked_metrics.json": "c2fdc95851215e6e144bb2424745506d69a24caab4f90a6c8e825eef05c5a027",
+    "report_normal.csv": "d3049315c2182e3ef5551231e74d1af9892e9996f458b930975e908054442e1c",
+    "report_normal_metrics.json": "2f3adb7ce523808183740924f42b6cdc760b824068e285a91f9941004ef7e02a",
+    "summary_metrics.csv": "f3d32fefdfcbe595f23ab8795056720bc159d8944a1517d132563a4418ec52bd"
+  },
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "status": "metadata_and_metrics_pass_input_replay_pending",
+  "limitations": [
+    "No model/tokenizer replay performed",
+    "Masked placeholder is historical only"
+  ]
+}
