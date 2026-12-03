@@ -1,0 +1,9 @@
+{
+  "seed": 42,
+  "cluster_bootstrap_draws": 2000,
+  "input_sha256": "ed70f1bb456628da2396afe396d5636df36e6416d530bdab343b628dffd203d2",
+  "annotation_sha256": "b4344c10b70afe5aeed87ef8822ae4781f722dafb973be2e43eb7dc6a82484d7",
+  "script_sha256": "01a5512472b47fa4ed47066b1cb4bb2a26888f93ba28d6bd96496f54111b7c07",
+  "n_annotations": 201,
+  "interpretation": "Human saw report text; this is not independent fix-based validation."
+}

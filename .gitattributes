@@ -1,0 +1,43 @@
+# Preserve byte-level hashes for newly registered experiment artifacts.
+/results/review_samples/repair_v1/** -text whitespace=cr-at-eol
+/results/rq1/runs/rq1_*_hard_*_v1/** -text whitespace=cr-at-eol
+/results/rq2/runs/repair_human_crosscheck_v1/** -text whitespace=cr-at-eol
+/results/rq3/runs/hirsch_cleaned_*/** -text whitespace=cr-at-eol
+/results/rq3/runs/qwen3_8b_zeroshot_colab_v1/review/** -text whitespace=cr-at-eol
+/results/rq3/runs/rq3_hybrid_cleaned_view_v1_smoke_*/** -text whitespace=cr-at-eol
+/results/rq3/runs/rq3_hybrid_fixed_structural_v2_*/** -text whitespace=cr-at-eol
+/results/rq3/runs/rq3_minilm_report_delete_*/** -text whitespace=cr-at-eol
+/results/rq3/runs/rq3_svm_report_delete_*/** -text whitespace=cr-at-eol
+/results/rq3/runs/rq3_temporal_report_*/** -text whitespace=cr-at-eol
+/results/sensitivity/** -text whitespace=cr-at-eol
+/scripts/build_repair_inputs.py -text whitespace=cr-at-eol
+/scripts/contamination_sensitivity.py -text whitespace=cr-at-eol
+/scripts/hirsch_sensitivity.py -text whitespace=cr-at-eol
+/scripts/prepare_repair_review_samples.py -text whitespace=cr-at-eol
+/scripts/repair_human_crosscheck.py -text whitespace=cr-at-eol
+/src/hirsch_cleaned_adaptation.py -text whitespace=cr-at-eol
+/src/repair_masking.py -text whitespace=cr-at-eol
+/src/repair_triage.py -text whitespace=cr-at-eol
+/src/rq1_matched_field_ablation.py -text whitespace=cr-at-eol
+/src/rq3_hybrid_deletion.py -text whitespace=cr-at-eol
+/src/rq3_matched_deletion.py -text whitespace=cr-at-eol
+/src/rq3_temporal_retrospective.py -text whitespace=cr-at-eol
+
+# The canonical fold digest requires LF on every platform.
+/results/rq3/configs/canonical_rq3_folds.csv text eol=lf
+
+# These pre-existing inputs were hashed in their CRLF checkout form.
+/src/masking.py text eol=crlf
+/src/rq1_final.py text eol=crlf
+/src/rq3_classical.py text eol=crlf
+/results/rq2_oof.csv text eol=crlf
+/results/rq2_evaluation_subset.csv text eol=crlf
+/results/rq3/tables/rq3_oof_hybrid_structural_corrected_normal.csv text eol=crlf
+/results/rq3/tables/rq3_oof_hybrid_structural_corrected_masked.csv text eol=crlf
+/results/rq3/setfit_verified/setfit_canonical_normal/rq3_setfit_normal.csv text eol=crlf
+/results/rq3/setfit_verified/setfit_canonical_masked/rq3_setfit_masked.csv text eol=crlf
+/results/rq3/runs/qwen3_8b_zeroshot_colab_v1/full_normal.csv text eol=crlf
+/results/rq3/runs/qwen3_8b_zeroshot_colab_v1/full_masked.csv text eol=crlf
+/results/rq3/runs/qwen3_8b_zeroshot_colab_v1/report_normal.csv text eol=crlf
+/results/rq3/runs/qwen3_8b_zeroshot_colab_v1/report_masked.csv text eol=crlf
+/results/rq4/v2/reveal_predictions.csv text eol=crlf

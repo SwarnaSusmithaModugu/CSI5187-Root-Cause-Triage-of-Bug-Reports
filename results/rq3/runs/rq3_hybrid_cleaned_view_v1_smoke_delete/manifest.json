@@ -1,0 +1,71 @@
+{
+  "run_id": "rq3_hybrid_cleaned_view_v1_smoke_delete",
+  "condition": "delete",
+  "smoke": true,
+  "folds": [
+    1
+  ],
+  "seed": 42,
+  "git_head": "415e1bfc70d87cb21e7acbe1e68b3d25e3f9d864",
+  "versions": {
+    "python": "3.13.7",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1"
+  },
+  "sha256": {
+    "data/processed/gold_v1.csv": "5ae3365e515e22ceb986859cb84c65a2b1d376872bd11a804033eeebf505da8e",
+    "results/rq3/configs/canonical_rq3_folds.csv": "8b73d39e6d9125366db2a59656207d82e42fb32dd95641a7cba7ece5c62ff95c",
+    "data/raw/keywordSearch/constants.py": "04f36a0650a84d9b9114ee04b76447c132e1cab6c3876c271ec8c75eadc0705e",
+    "local_only/repair_inputs_hybrid_v1.csv": "e5e48f454319690846be4f0ea52d2f4cf060f6a50e432dc74ac97c2afb0c51c8",
+    "src/masking.py": "31d80171d2e173298d0a1dce838c215e96daf95df35fc517e756ab627ce3699f",
+    "src/repair_masking.py": "87c11d63b2428ce2009f5915c04187ca083a2f9df315c3f7e64db3eeeb89f801",
+    "src/clean.py": "1ac8bde2eb725e79c9adc01de9c77b233f9569a19bfa2b41e202e83075649742",
+    "src/rq3_hybrid_structural_corrected.py": "69adb88650eaea2a3a36dc0ed68aeca460904f4741dcc265c2480283306f6681",
+    "src/rq3_hybrid_deletion.py": "52cbc71e003436c43be730f6623267e30bc453560187003623324ebe008c007c",
+    "scripts/build_repair_inputs.py": "9c0f208f042a1ad7e3d22492183fe3536f0438bfa36088c1279ba5e416781d91"
+  },
+  "registered_rq4_count": 28,
+  "input_view": "Qwen full formatted source; fixed-point deletion after formatting",
+  "structural_view": "cleaned description; exception in full formatted source; comment count metadata",
+  "numeric_features": [
+    "has_stack",
+    "has_code",
+    "loglen",
+    "n_comments",
+    "has_exc"
+  ],
+  "keyword_features": "excluded in both conditions",
+  "pipeline": "corrected word/char TF-IDF, scaled numeric features and LinearSVC",
+  "inner_cv": "4-fold StratifiedGroupKFold; fit within each outer training fold",
+  "C_grid": [
+    0.25,
+    0.5,
+    1,
+    2
+  ],
+  "best_params": {
+    "1": {
+      "clf__C": 1
+    }
+  },
+  "structural_counts_both_conditions": {
+    "normal": {
+      "has_code": 0,
+      "has_stack": 0,
+      "has_exc": 34,
+      "distinct_description_lengths": 306,
+      "nonzero_comment_counts": 254
+    },
+    "delete": {
+      "has_code": 0,
+      "has_stack": 0,
+      "has_exc": 29,
+      "distinct_description_lengths": 313,
+      "nonzero_comment_counts": 254
+    }
+  },
+  "filing_time_verified": false,
+  "leakage_free_verified": false,
+  "predictions_sha256": "95ade31d4699dcbee963ab008eb3caeaf236ae94d1fdb96545067103209be469"
+}

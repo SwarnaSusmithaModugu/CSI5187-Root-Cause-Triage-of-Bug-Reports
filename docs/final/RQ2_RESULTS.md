@@ -1,11 +1,15 @@
 # RQ2 Results
 
+See the cumulative [findings register](FINDINGS_REGISTER.md) for evidence
+status and the history of cross-RQ findings.
+
 ## Scope and inputs
 
 RQ2 evaluates report-text sufficiency and selective root-cause prediction using
 title plus cleaned description only. The archived text is not verified to be a
 filing-time snapshot, so the result is described as title-and-description-only.
-Comments, fixes, and fixing commits are excluded.
+Comments, separately linked fixes, and fixing commits are excluded; some
+cleaned descriptions nonetheless contain solution-related prose.
 
 The frozen gold file contains 369 reports from 61 projects. Human sufficiency
 annotations cover 201 reports from 47 projects: 157 sufficient and 44
@@ -13,6 +17,21 @@ insufficient. The annotation sample was stratified by root-cause category and
 is not naturally representative. Human labels remain the reference; GPT-6 and
 Claude Haiku 5.5 annotations are supplementary model comparisons, not training
 ground truth.
+
+## Human category cross-check by report keyword presence
+
+The existing 201 annotations were joined to the original report-view
+selection-keyword diagnostic. With no keyword match, 54 of 99 judgments
+agreed with gold (54/63 among categorizable judgments). With a match, 83 of
+102 agreed (83/94 among categorizable judgments). Unresolved judgments count
+as non-agreements in the first denominator. These are associations in a
+stratified sample, not independent fix-based label validation: annotators saw
+the reports. Cluster-bootstrap intervals and class breakdowns are saved in
+the [cross-check outputs](../../results/rq2/runs/repair_human_crosscheck_v1/).
+
+The separate `repair_triage` helper can return a deterministic clarification
+when an external policy abstains; it does not select or calibrate a threshold,
+and has not been evaluated as an interactive benefit.
 
 The root-cause and sufficiency models use project-grouped five-fold
 `StratifiedGroupKFold`, seed 42, frozen `all-MiniLM-L6-v2` embeddings, and
@@ -58,6 +77,13 @@ confidence-minus-combined AURC difference was -0.0081, with bootstrap CI
 [-0.0255, 0.0106]. The product is a ranking heuristic, not a calibrated
 probability or a novel algorithm. No score combination or threshold was tuned
 on these pooled OOF results.
+
+The [three-case evaluation-only sensitivity](CONTAMINATION_RISKS.md#exclusion-sensitivity)
+reduces the annotated cohort to 198 reports / 47 projects. Confidence-minus-
+combined AURC is -0.007322 (95% project CI [-0.025290, +0.012138]), and the
+insufficient-minus-sufficient error-rate difference is +0.162338
+([-0.016689, +0.394376]). The original 201-report results remain primary;
+removing evaluation rows does not remove potential training exposure.
 
 ## Evidence-span and truncation audit
 
